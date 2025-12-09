@@ -1,0 +1,5 @@
+# Copyright (c) 2021 Linaro Limited
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_CUSTOM_U575VIT6Q
+	select SOC_STM32U575XX

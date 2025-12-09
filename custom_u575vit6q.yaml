@@ -1,0 +1,14 @@
+identifier: custom_u575vit6q
+name: "Custom STM32U575VIT6Q Board"
+type: mcu
+arch: arm
+
+ram: 786432    # 768 KB in bytes
+flash: 2097152 # 2MB in bytes
+
+toolchain:
+  - zephyr
+
+supported:
+  - gpio
+  - serial

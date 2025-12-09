@@ -1,0 +1,6 @@
+board:
+  name: custom_u575vit6q
+  full_name: Custom STM32U575VIT6Q Board
+  vendor: st
+  socs:
+    - name: stm32u575xx

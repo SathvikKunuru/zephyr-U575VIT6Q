@@ -5,98 +5,122 @@
 #include <dt-bindings/pinctrl/stm32-pinctrl.h>
 
 / {
-	model = "STM32U575 Custom Board VIT6Q";
-	compatible = "st,stm32u575";
+model = "STM32U575 Custom Board VIT6Q";
+compatible = "st,stm32u575";
 
-        chosen {
-                zephyr,sram = &sram0;
-                zephyr,flash = &flash0;
-                zephyr,console = &lpuart1;
-                zephyr,shell-uart = &lpuart1;
-        };	leds {
-		compatible = "gpio-leds";
-		led0: led_0 {
-			gpios = <&gpiob 8 GPIO_ACTIVE_HIGH>;
-			label = "User LED";
-		};
-	};
-
-	aliases {
-		led0 = &led0;
-	};
+chosen {
+zephyr,sram = &sram0;
+zephyr,flash = &flash0;
+zephyr,console = &cdc_acm_uart0;
+zephyr,udc0 = &usbotg_fs;
+};
 };
 
 &pinctrl {
-        lpuart1_rx_pc0: lpuart1_rx_pc0 {
-                pinmux = <STM32_PINMUX('C', 0, AF8)>;
-        };
+lpuart1_rx_pc0: lpuart1_rx_pc0 {
+pinmux = <STM32_PINMUX('C', 0, AF8)>;
+};
 
-        lpuart1_tx_pc1: lpuart1_tx_pc1 {
-                pinmux = <STM32_PINMUX('C', 1, AF8)>;
-        };
-};&clk_msis {
-	status = "okay";
-	msi-range = <4>;
-	msi-pll-mode;
+lpuart1_tx_pc1: lpuart1_tx_pc1 {
+pinmux = <STM32_PINMUX('C', 1, AF8)>;
+};
+
+usb_otg_fs_dm_pa11: usb_otg_fs_dm_pa11 {
+pinmux = <STM32_PINMUX('A', 11, AF10)>;
+};
+
+usb_otg_fs_dp_pa12: usb_otg_fs_dp_pa12 {
+pinmux = <STM32_PINMUX('A', 12, AF10)>;
+};
+};
+
+&clk_hsi48 {
+status = "okay";
+};
+
+&clk_msis {
+status = "okay";
+msi-range = <4>;
+msi-pll-mode;
 };
 
 &clk_lse {
-	status = "okay";
+status = "okay";
 };
 
 &pll1 {
-	div-m = <1>;
-	mul-n = <80>;
-	div-q = <2>;
-	div-r = <2>;
-	clocks = <&clk_msis>;
-	status = "okay";
+div-m = <1>;
+mul-n = <80>;
+div-q = <2>;
+div-r = <2>;
+clocks = <&clk_msis>;
+status = "okay";
 };
 
 &rcc {
-	clocks = <&pll1>;
-	clock-frequency = <DT_FREQ_M(160)>;
-	ahb-prescaler = <1>;
-	apb1-prescaler = <1>;
-	apb2-prescaler = <1>;
-	apb3-prescaler = <1>;
+clocks = <&pll1>;
+clock-frequency = <DT_FREQ_M(160)>;
+ahb-prescaler = <1>;
+apb1-prescaler = <1>;
+apb2-prescaler = <1>;
+apb3-prescaler = <1>;
+};
+
+&gpioa {
+status = "okay";
 };
 
 &gpiob {
-        status = "okay";
+status = "okay";
 };
 
 &gpioc {
-        status = "okay";
-};&lpuart1 {
-        pinctrl-0 = <&lpuart1_tx_pc1 &lpuart1_rx_pc0>;
-        pinctrl-names = "default";
-        current-speed = <115200>;
-        status = "okay";
-};&flash0 {
-	partitions {
-		compatible = "fixed-partitions";
-		#address-cells = <1>;
-		#size-cells = <1>;
+status = "okay";
+};
 
-		boot_partition: partition@0 {
-			label = "mcuboot";
-			reg = <0x00000000 DT_SIZE_K(64)>;
-		};
+&lpuart1 {
+pinctrl-0 = <&lpuart1_tx_pc1 &lpuart1_rx_pc0>;
+pinctrl-names = "default";
+current-speed = <115200>;
+status = "okay";
+};
 
-		slot0_partition: partition@10000 {
-			label = "image-0";
-			reg = <0x00010000 DT_SIZE_K(928)>;
-		};
+&usbotg_fs {
+pinctrl-0 = <&usb_otg_fs_dm_pa11 &usb_otg_fs_dp_pa12>;
+pinctrl-names = "default";
+status = "okay";
 
-		slot1_partition: partition@f8000 {
-			label = "image-1";
-			reg = <0x000f8000 DT_SIZE_K(928)>;
-		};
+cdc_acm_uart0: cdc_acm_uart0 {
+compatible = "zephyr,cdc-acm-uart";
+label = "CDC_ACM_0";
+status = "okay";
+};
+};
 
-		storage_partition: partition@1e0000 {
-			label = "storage";
-			reg = <0x001e0000 DT_SIZE_K(128)>;
-		};
-	};
+&flash0 {
+partitions {
+compatible = "fixed-partitions";
+#address-cells = <1>;
+#size-cells = <1>;
+
+boot_partition: partition@0 {
+label = "mcuboot";
+reg = <0x00000000 DT_SIZE_K(64)>;
+};
+
+slot0_partition: partition@10000 {
+label = "image-0";
+reg = <0x00010000 DT_SIZE_K(928)>;
+};
+
+slot1_partition: partition@f8000 {
+label = "image-1";
+reg = <0x000f8000 DT_SIZE_K(928)>;
+};
+
+storage_partition: partition@1e0000 {
+label = "storage";
+reg = <0x001e0000 DT_SIZE_K(128)>;
+};
+};
 };

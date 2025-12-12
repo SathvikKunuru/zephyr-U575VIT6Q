@@ -6,11 +6,11 @@
 #include <dt-bindings/pinctrl/stm32-pinctrl.h>
 
 &pinctrl {
-	usart3_rx_pc0: usart3_rx_pc0 {
-		pinmux = <STM32_PINMUX('C', 0, AF7)>;
-	};
+usb_otg_fs_dm_pa11: usb_otg_fs_dm_pa11 {
+pinmux = <STM32_PINMUX('A', 11, AF10)>;
+};
 
-	usart3_tx_pc1: usart3_tx_pc1 {
-		pinmux = <STM32_PINMUX('C', 1, AF7)>;
-	};
+usb_otg_fs_dp_pa12: usb_otg_fs_dp_pa12 {
+pinmux = <STM32_PINMUX('A', 12, AF10)>;
+};
 };

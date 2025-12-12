@@ -10,5 +10,4 @@ toolchain:
   - zephyr
 
 supported:
-  - gpio
   - serial
